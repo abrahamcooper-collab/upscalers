@@ -3,18 +3,25 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
-const TESTIMONIALS = [
+// Videos are vertical (9:16) unless marked landscape, which plays in a 16:9 frame so nothing is cropped.
+type Testimonial = { id: string; author: string; videoSrc: string; landscape?: boolean };
+
+const TESTIMONIALS: Testimonial[] = [
   {
     id: "paul",
-    quote: "Our business has been on for 6 months now, and from the time Mark Williams reached out to me, He has just made our business explode, our phone rings non-stop.",
     author: "Brent Hilliard - A & B Locksmith Owner",
     videoSrc: "https://ik.imagekit.io/j6u2tyqiv/upscalers/A_BLOCKSMITH.mp4",
   },
   {
     id: "mark",
-    quote: "Most of the companies were selling me fake leads, and I would barely have customers, but when I met Abraham from Upscalers company, my company completely changed. We started having minimum of 5 leads a day, and when I increased my budget, my number of leads increased.",
     author: "Prince Asong - Prince Asong Moving Owner",
     videoSrc: "/prince.mp4",
+  },
+  {
+    id: "folks",
+    author: "Jeff - Folks Lock & Key",
+    videoSrc: "/folks-lock-and-key.mp4",
+    landscape: true,
   },
 ];
 
@@ -110,54 +117,30 @@ export default function VideoTestimonial() {
     <section className="video-testimonial" ref={containerRef}>
       <div data-index="0" className={`video-testimonial__panel reveal-up ${isVisible(0) ? "is-visible" : ""}`}>
         <div className="vt-slider">
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="vt-slider__btn vt-slider__btn--prev"
+            aria-label="Previous feedback video"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
 
-          {/* Left panel: quote & control buttons */}
-          <div className="vt-slider__left">
-            <div className="vt-slider__quote-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M11.189 18.666H4v-7.666c0-3.333.666-6 4-8l2.667 1.334c-1.334 1.333-2 3.333-2 5.333h6.522v9.333zM22.667 18.666H15.48v-7.666c0-3.333.666-6 4-8l2.666 1.334c-1.333 1.333-2 3.333-2 5.333h6.521v9.333z" />
-              </svg>
-            </div>
-
-            <div className={`vt-slider__content-wrap ${isTransitioning ? "is-fading" : ""}`}>
-              <blockquote className="vt-slider__quote">
-                “{active.quote}”
-              </blockquote>
-              <cite className="vt-slider__author">{active.author}</cite>
-            </div>
-
-            <div className="vt-slider__controls">
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="vt-slider__btn"
-                aria-label="Previous feedback video"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                className="vt-slider__btn"
-                aria-label="Next feedback video"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Right panel: landscape oriented video player */}
-          <div className="vt-slider__right">
-            <div className="vt-player-wrapper">
+          {/* Center: vertical video player */}
+          <div className={`vt-slider__center${active.landscape ? " vt-slider__center--wide" : ""}`}>
+            <div
+              className={`vt-player-wrapper${active.landscape ? " vt-player-wrapper--landscape" : ""}${
+                isTransitioning ? " is-fading" : ""
+              }`}
+            >
               <video
                 key={active.id}
                 ref={videoRef}
                 src={active.videoSrc}
                 className="vt-player"
+                aria-label={`Video testimonial from ${active.author}`}
                 playsInline
                 muted={isMuted}
                 loop
@@ -200,6 +183,16 @@ export default function VideoTestimonial() {
             </div>
           </div>
 
+          <button
+            type="button"
+            onClick={handleNext}
+            className="vt-slider__btn vt-slider__btn--next"
+            aria-label="Next feedback video"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
