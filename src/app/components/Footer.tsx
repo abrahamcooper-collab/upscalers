@@ -227,6 +227,14 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <h3 className="footer__eco-sub" style={{ ["--text-delay" as string]: "0.5s" }}>Our Brands</h3>
+            <ul>
+              <li style={{ ["--text-delay" as string]: "0.56s" }}>
+                <a href="https://moversscale.com" target="_blank" rel="noopener">
+                  MoversScale
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 

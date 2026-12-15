@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 type MenuItem = {
   label: string;
   href?: string;
-  subItems?: { label: string; href: string }[];
+  subItems?: { label: string; href: string; external?: boolean }[];
 };
 const MENU: MenuItem[] = [
   { label: "Home", href: "/" },
@@ -21,6 +21,10 @@ const MENU: MenuItem[] = [
       { label: "Development", href: "/services/development" },
       { label: "Design", href: "/services/design" },
     ],
+  },
+  {
+    label: "Our Brands",
+    subItems: [{ label: "MoversScale", href: "https://moversscale.com", external: true }],
   },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -202,16 +206,29 @@ export default function Header({ dark, setDark }: HeaderProps) {
                       </span>
                     </button>
                     <div className={`menu-item__sub${expandedItem === item.label ? " is-open" : ""}`}>
-                      {item.subItems.map((sub) => (
-                        <Link
-                          key={sub.label}
-                          href={sub.href}
-                          className="menu-item__sub-link"
-                          onClick={() => setOpen(false)}
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
+                      {item.subItems.map((sub) =>
+                        sub.external ? (
+                          <a
+                            key={sub.label}
+                            href={sub.href}
+                            target="_blank"
+                            rel="noopener"
+                            className="menu-item__sub-link"
+                            onClick={() => setOpen(false)}
+                          >
+                            {sub.label}
+                          </a>
+                        ) : (
+                          <Link
+                            key={sub.label}
+                            href={sub.href}
+                            className="menu-item__sub-link"
+                            onClick={() => setOpen(false)}
+                          >
+                            {sub.label}
+                          </Link>
+                        )
+                      )}
                     </div>
                   </>
                 ) : (

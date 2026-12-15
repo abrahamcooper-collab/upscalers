@@ -9,6 +9,7 @@ import CaseStudies from "./components/CaseStudies";
 import StatsCards from "./components/StatsCards";
 import About from "./components/About";
 import CtaBlock from "./components/CtaBlock";
+import OurBrands from "./components/OurBrands";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <CaseStudies />
       <StatsCards />
       <About />
+      <OurBrands />
       <CtaBlock />
     </>
   );
