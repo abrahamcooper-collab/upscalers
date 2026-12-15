@@ -1,4 +1,5 @@
-/* "Our Specialized Brands": Upscalers USA's industry brands (owner, 2026-12-16). */
+/* "Our Specialized Brands": Upscalers USA's industry brands (owner, 2026-12-16).
+   MoversScale brand colours: "Movers" white, "Scale" lime #a3e635. */
 const BRANDS = [
   {
     name: "MoversScale",
@@ -18,7 +19,10 @@ export default function OurBrands() {
         <div className="brands__grid">
           {BRANDS.map((b) => (
             <article key={b.name} className="brands__card">
-              <h3 className="brands__name">{b.name}</h3>
+              <h3 className="brands__name">
+                <span style={{ color: "#ffffff" }}>{b.name.slice(0, 6)}</span>
+                <span style={{ color: "#a3e635" }}>{b.name.slice(6)}</span>
+              </h3>
               <p className="brands__tagline">{b.tagline}</p>
               <p className="brands__desc">{b.desc}</p>
               <p className="brands__powered">Powered by Upscalers USA</p>
